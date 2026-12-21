@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "injectcheck"
+version = "0.1.0"
+description = "Local-first heuristic and optional LLM-assisted prompt-risk screening."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "InjectCheck contributors" }]
+keywords = ["prompt-injection", "llm-security", "ollama", "heuristics"]
+dependencies = [
+    "openai>=1.50.0,<3",
+    "typer>=0.12.0,<1",
+    "rich>=13.7.0,<15",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+]
+
+[project.scripts]
+injectcheck = "injectcheck.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["injectcheck"]
